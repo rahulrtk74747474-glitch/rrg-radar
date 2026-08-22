@@ -1,0 +1,17 @@
+{
+  "name": "RRG Radar",
+  "short_name": "RRG Radar",
+  "description": "Relative Rotation Graph prototype for Indian market sectors and stocks.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
