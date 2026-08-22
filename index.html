@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RRG Radar is a Relative Rotation Graph prototype for sector and stock rotation analysis."
+    />
+    <meta name="theme-color" content="#07111f" />
+    <title>RRG Radar</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./app-icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="RRG Radar home">
+          <span class="brand-mark">R</span>
+          <span>
+            <strong>RRG Radar</strong>
+            <small>Relative rotation scanner</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="pill">Education only</span>
+          <button class="ghost-button" id="resetDemoButton" type="button">Reset demo</button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div>
+            <span class="eyebrow">Market rotation dashboard</span>
+            <h1>Track sectors, then drill into the stocks driving the move.</h1>
+            <p>
+              Intraday, daily, weekly, monthly, and yearly RRG views for sectors,
+              Nifty 50, Bank Nifty, Midcap 150, and your own editable symbol list.
+            </p>
+          </div>
+          <div class="hero-panel" aria-label="App status">
+            <span>Version</span>
+            <strong>0.1 MVP</strong>
+            <small>Simulated values until a licensed data feed is connected.</small>
+          </div>
+        </section>
+
+        <section class="control-band" aria-label="RRG controls">
+          <label>
+            Universe
+            <select id="universeSelect"></select>
+          </label>
+
+          <div class="segmented timeframe-grid" role="group" aria-label="Timeframe">
+            <button data-timeframe="5m" type="button">5m</button>
+            <button data-timeframe="15m" type="button">15m</button>
+            <button data-timeframe="1h" type="button">1h</button>
+            <button data-timeframe="4h" type="button">4h</button>
+            <button data-timeframe="daily" type="button">Daily</button>
+            <button class="active" data-timeframe="weekly" type="button">Weekly</button>
+            <button data-timeframe="monthly" type="button">Monthly</button>
+            <button data-timeframe="yearly" type="button">Yearly</button>
+          </div>
+
+          <label>
+            Search symbol
+            <input id="symbolSearch" type="search" placeholder="RELIANCE, HDFCBANK..." />
+          </label>
+
+          <button class="primary-button" id="useCustomButton" type="button">Edit custom list</button>
+        </section>
+
+        <section class="stats-grid" id="statsGrid" aria-label="Quadrant summary"></section>
+
+        <section class="workspace">
+          <div class="chart-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow" id="chartEyebrow">All sectors</span>
+                <h2 id="chartTitle">RRG chart</h2>
+              </div>
+              <div class="legend">
+                <span><i class="dot leading"></i>Leading</span>
+                <span><i class="dot weakening"></i>Weakening</span>
+                <span><i class="dot lagging"></i>Lagging</span>
+                <span><i class="dot improving"></i>Improving</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="rrgChart" viewBox="0 0 900 620" role="img" aria-label="Relative Rotation Graph"></svg>
+            </div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="panel-heading compact">
+              <div>
+                <span class="eyebrow">Selected</span>
+                <h2 id="selectedTitle">Nothing selected</h2>
+              </div>
+            </div>
+            <div id="selectedDetails" class="selected-details"></div>
+            <button class="primary-button full-width" id="sectorDrillButton" type="button" hidden>
+              Open sector stocks
+            </button>
+            <button class="ghost-button full-width" id="addToCustomButton" type="button" hidden>
+              Add to custom list
+            </button>
+          </aside>
+        </section>
+
+        <section class="editor-panel" id="customEditor" hidden>
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Custom stocks</span>
+              <h2>Edit any stocks on the RRG chart</h2>
+            </div>
+            <button class="ghost-button" id="closeEditorButton" type="button">Close</button>
+          </div>
+          <p>
+            Add NSE symbols separated by comma, space, or new line. This list is stored locally
+            in your browser for this prototype.
+          </p>
+          <textarea id="customSymbolsInput" spellcheck="false"></textarea>
+          <div class="editor-actions">
+            <button class="primary-button" id="applyCustomButton" type="button">Apply custom chart</button>
+            <button class="ghost-button" id="clearCustomButton" type="button">Clear</button>
+          </div>
+        </section>
+
+        <section class="table-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Constituents</span>
+              <h2 id="tableTitle">Current chart symbols</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Name</th>
+                  <th>Sector</th>
+                  <th>RS-Ratio</th>
+                  <th>RS-Momentum</th>
+                  <th>Quadrant</th>
+                </tr>
+              </thead>
+              <tbody id="symbolTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="policy-panel">
+          <h2>Safety notes for public release</h2>
+          <p>
+            This first version does not collect login credentials, does not store financial
+            accounts, and does not give buy/sell advice. Before Play Store release, live data
+            must come from a licensed provider through a backend so API keys stay private.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
