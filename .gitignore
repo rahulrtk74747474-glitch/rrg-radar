@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.rrg-radar.pid
 .env
 .env.*
 !.env.example
