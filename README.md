@@ -20,6 +20,20 @@ First-version Relative Rotation Graph app prototype for Indian market sector and
 
 ## Run locally
 
+On Windows PowerShell, start the app and open it automatically with one command:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start-rrg.ps1
+```
+
+Stop the local server with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\stop-rrg.ps1
+```
+
+Or start it normally on any supported operating system:
+
 ```bash
 npm run start
 ```
