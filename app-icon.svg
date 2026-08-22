@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RRG Radar icon">
+  <rect width="512" height="512" rx="112" fill="#07111f"/>
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#1f365a" stroke-width="20"/>
+  <path d="M256 82v348M82 256h348" stroke="#264d7d" stroke-width="16" stroke-linecap="round"/>
+  <path d="M153 336c60 42 126 44 198 6" fill="none" stroke="#45d483" stroke-width="24" stroke-linecap="round"/>
+  <path d="M168 180c68-45 132-42 191 9" fill="none" stroke="#f0b84b" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="350" cy="190" r="24" fill="#f0b84b"/>
+  <circle cx="153" cy="336" r="24" fill="#45d483"/>
+  <text x="256" y="286" fill="#f7fbff" font-family="Arial, sans-serif" font-size="118" font-weight="800" text-anchor="middle">R</text>
+</svg>
